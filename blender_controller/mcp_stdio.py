@@ -9,6 +9,8 @@ import sys
 from . import host
 from .policy import ViewGrants
 
+import utils.transport
+import utils.session
 PROTOCOL = "2025-06-18"
 GRANTS = ViewGrants()
 
@@ -49,7 +51,7 @@ def tool(name, args):
     if not set(args).issubset(schema["properties"]) or not set(schema.get("required", ())).issubset(args):
         raise ValueError("Invalid controller arguments")
     if name == "controller_status":
-        return text_result({"version": "0.1.2", **host.capabilities()})
+        return text_result({"version": "0.1.3", **host.capabilities()})
     if name == "list_blender_sessions":
         return text_result({"sessions": host.list_sessions()})
     if name == "request_attended_view":
@@ -89,7 +91,7 @@ def dispatch(request):
         if method == "initialize":
             result = {"protocolVersion": PROTOCOL,
                       "capabilities": {"tools": {"listChanged": False}},
-                      "serverInfo": {"name": "vera-blender-controller", "version": "0.1.2"}}
+                      "serverInfo": {"name": "vera-blender-controller", "version": "0.1.3"}}
         elif method == "ping":
             result = {}
         elif method == "tools/list":
