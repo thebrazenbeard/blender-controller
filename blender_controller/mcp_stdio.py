@@ -9,6 +9,8 @@ import sys
 from . import host
 from .policy import ViewGrants
 
+import utils.transport
+import utils.session
 PROTOCOL = "2025-06-18"
 GRANTS = ViewGrants()
 
